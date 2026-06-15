@@ -1,0 +1,68 @@
+/* Display all spans as inline-block */
+span {
+  display: inline-block;
+}
+
+/* Row background gradients */
+tr[class="read"] {
+  background-image: linear-gradient(to right, #c8e6c9, #a5d6a7);
+}
+
+tr[class="to-read"] {
+  background-image: linear-gradient(to right, #bbdefb, #90caf9);
+}
+
+tr[class="in-progress"] {
+  background-image: linear-gradient(to right, #fff9c4, #fff176);
+}
+
+/* Status span styling for to-read rows */
+tr[class="to-read"] span[class="status"] {
+  border: 2px solid #1565c0;
+  background-image: linear-gradient(to right, #1565c0, #1976d2);
+}
+
+/* Status span styling for read rows */
+tr[class="read"] span[class="status"] {
+  border: 2px solid #2e7d32;
+  background-image: linear-gradient(to right, #2e7d32, #388e3c);
+}
+
+/* Status span styling for in-progress rows */
+tr[class="in-progress"] span[class="status"] {
+  border: 2px solid #f57f17;
+  background-image: linear-gradient(to right, #f57f17, #f9a825);
+}
+
+/* Size status and rate spans */
+span[class="status"],
+span[class^="rate"] {
+  height: 24px;
+  width: 80px;
+  padding: 4px;
+}
+
+/* Inner spans (dots) inside rate spans */
+span[class^="rate"] > span {
+  border: 1px solid #555;
+  border-radius: 50%;
+  margin: 2px;
+  height: 12px;
+  width: 12px;
+  background-color: #ccc;
+}
+
+/* One star: first dot lit */
+span[class~="one"] > span:first-child {
+  background-image: linear-gradient(to right, #ffd700, #ffb300);
+}
+
+/* Two stars: first two dots lit */
+span[class~="two"] > span:nth-child(-n+2) {
+  background-image: linear-gradient(to right, #ffd700, #ffb300);
+}
+
+/* Three stars: all three dots lit */
+span[class~="three"] > span {
+  background-image: linear-gradient(to right, #ffd700, #ffb300);
+}
